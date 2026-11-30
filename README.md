@@ -79,7 +79,6 @@ R/                   functions
 inst/brand/          _brand.yml (hex values) and plot-palette.yml (colour order and ramps)
 inst/quarto/         SCSS theme and example project config
 inst/examples/       gallery.qmd, the visual check
-dev/                 design notes and deferred work, not installed
 ```
 
 Hex values live only in `_brand.yml`. To try a palette change without reinstalling, point the package at an edited copy with `options(beworks.brand_dir = "<path to brand folder>")`.

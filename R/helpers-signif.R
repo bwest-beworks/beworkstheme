@@ -1,6 +1,7 @@
 # Generic significance-label helpers. No dependency on ggsignif or ggtext.
 # (The source versions also build ggsignif layers; those were tied to
-# project-specific variable names and are not copied. See dev/DEFERRED.md.)
+# project-specific variable names and are not copied. See DEFERRED.md on
+# the dev branch.)
 
 #' Significance labels
 #'
