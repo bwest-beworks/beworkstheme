@@ -11,6 +11,8 @@ install.packages("pak")
 pak::pak("bwest-beworks/beworkstheme")
 ```
 
+No GitHub token is needed. If the install fails with "HTTP error 401" or "Bad credentials", R is sending an expired or revoked token from the `GITHUB_PAT` variable, usually set in `~/.Renviron`. Run `Sys.unsetenv("GITHUB_PAT")` and install again. To fix it for good, delete or replace that line in `~/.Renviron` (open it with `file.edit("~/.Renviron")`) and restart R.
+
 The package needs R 4.1 and ggplot2 4.0 or later. `pak` installs the R dependencies. Install gt separately if you use the table theme.
 
 ### Fonts
