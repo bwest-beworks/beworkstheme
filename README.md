@@ -11,8 +11,6 @@ install.packages("pak")
 pak::pak("bwest-beworks/beworkstheme")
 ```
 
-The repository is private. You need read access to it and a GitHub token saved in R. If `pak` reports an authentication error, create a token with the `repo` scope at github.com/settings/tokens, then run `gitcreds::gitcreds_set()` and paste it in.
-
 The package needs R 4.1 and ggplot2 4.0 or later. `pak` installs the R dependencies. Install gt separately if you use the table theme.
 
 ### Fonts
@@ -85,3 +83,7 @@ dev/                 design notes and deferred work, not installed
 Hex values live only in `_brand.yml`. To try a palette change without reinstalling, point the package at an edited copy with `options(beworks.brand_dir = "<path to brand folder>")`.
 
 Report problems or requests to Bryan West.
+
+## License
+
+Copyright BEworks. All rights reserved. The repository is public so that BEworks staff can install the package. See `LICENSE`.
