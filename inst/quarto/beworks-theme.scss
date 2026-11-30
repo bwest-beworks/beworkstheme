@@ -1,0 +1,46 @@
+/*-- scss:defaults --*/
+// Colors and base typography come from brand/_brand.yml (Quarto brand).
+// Add Bootstrap variable overrides here only when brand.yml cannot express them.
+$font-family-sans-serif: "Barlow", sans-serif !default;
+$headings-font-weight: 700 !default;
+
+/*-- scss:rules --*/
+// Body and H2+ use Barlow bold. Only H1 and the document title use the serif.
+$serif-stack: "Source Serif 4", "Freight Disp Pro", "Freight Text Pro", Freight, serif;
+
+body {
+  font-family: "Barlow", sans-serif;
+}
+
+h1,
+.title {
+  font-family: $serif-stack;
+  font-weight: 700;
+}
+
+.title {
+  font-size: 2.75rem;
+}
+
+.subtitle {
+  font-family: "Barlow", sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Barlow", sans-serif;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 2.25rem;
+}
+
+h2 {
+  font-size: 1.75rem;
+}

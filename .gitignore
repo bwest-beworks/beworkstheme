@@ -1,0 +1,10 @@
+.DS_Store
+Rplots.pdf
+.Rproj.user/
+.Rhistory
+.quarto/
+inst/examples/*_files/
+# Rendered gallery is rebuilt from gallery.qmd (about 3.7 MB).
+inst/examples/gallery.html
+*.tar.gz
+beworkstheme.Rcheck/

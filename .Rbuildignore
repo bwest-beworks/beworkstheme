@@ -1,0 +1,9 @@
+^dev$
+^.*\.Rproj$
+^\.Rproj\.user$
+^\.git$
+^\.gitignore$
+^README\.md$
+^\d{4}-\d{2}-\d{2}-.*\.md$
+^inst/examples/gallery_files$
+^inst/examples/gallery\.html$

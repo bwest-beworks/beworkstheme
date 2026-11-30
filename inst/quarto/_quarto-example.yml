@@ -1,0 +1,37 @@
+# Example project config. Copy to a project as _quarto.yml and adjust paths.
+# Assumes this folder sits at ../beworks-theme relative to the project, or copy
+# brand/_brand.yml and quarto/beworks-theme.scss into the project.
+
+project:
+  title: "Project title"
+
+brand: brand/_brand.yml
+
+format:
+  html:
+    theme: quarto/beworks-theme.scss
+    toc: true
+    code-fold: true
+    code-tools: false
+    embed-resources: true
+    fig-width: 7
+    fig-height: 4.5
+    fig-dpi: 200
+    fig-format: png
+  revealjs:
+    theme: quarto/beworks-theme.scss
+    slide-level: 2
+    scrollable: true
+    fig-width: 9
+    fig-height: 5
+    fig-dpi: 200
+
+execute:
+  echo: false
+  warning: false
+  message: false
+
+# Render figures with ragg so system fonts (Barlow) are used.
+knitr:
+  opts_chunk:
+    dev: ragg_png

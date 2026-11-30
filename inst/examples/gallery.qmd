@@ -1,0 +1,194 @@
+---
+title: "BEworks theme gallery"
+subtitle: "Visual check for figures, tables, and document styling"
+brand: ../brand/_brand.yml
+format:
+  html:
+    theme: ../quarto/beworks-theme.scss
+    embed-resources: true
+    toc: true
+    fig-width: 7
+    fig-height: 4.5
+    fig-dpi: 150
+knitr:
+  opts_chunk:
+    dev: ragg_png
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+library(beworkstheme)
+library(ggplot2)
+library(gt)
+beworks_set_theme()
+```
+
+# H1 in Source Serif 4
+
+## H2 in Barlow bold
+
+Body text in Barlow. Check that the headings and the figure text below use the intended fonts.
+
+## Palette
+
+The control grey is reserved for a control condition. The six qualitative colours follow, in plot order.
+
+```{r}
+#| label: fig-palette
+#| fig-height: 3.5
+spec <- yaml::read_yaml(file.path(beworks_brand_dir(), "plot-palette.yml"))
+sw <- data.frame(name = c(spec$control, spec$qualitative),
+                 hex = c(beworks_control_color(), beworks_palette()))
+sw$name <- factor(sw$name, levels = rev(sw$name))
+ggplot(sw, aes(1, name, fill = hex)) +
+  geom_tile(width = 1, height = 0.8) +
+  geom_text(aes(label = hex, colour = I(ifelse(name %in% c("yellow", "soft-teal", "control-grey"), "#000000", "#FFFFFF"))),
+            fontface = "bold") +
+  scale_fill_identity() +
+  labs(title = "Control colour, then plot order", x = NULL, y = NULL) +
+  theme(axis.text.x = element_blank(), axis.ticks = element_blank(), axis.line = element_blank())
+```
+
+## Grouped bars with a control
+
+```{r}
+#| label: fig-bars
+d <- data.frame(
+  group = factor(c("Control", "Treatment A", "Treatment B")),
+  mean = c(3.1, 3.8, 4.2)
+)
+ggplot(d, aes(group, mean, fill = group)) +
+  geom_col() +
+  scale_fill_manual(values = beworks_map_levels(levels(d$group), control = "Control"), guide = "none") +
+  scale_y_continuous(expand = expansion(mult = c(0, .1))) +
+  labs(title = "Mean rating by condition", x = NULL, y = "Mean rating",
+       caption = signif_caption())
+```
+
+## Default palette, no scale call
+
+With `theme_beworks()` active, mapped colours use the brand palette without a `scale_*` call.
+
+```{r}
+#| label: fig-default-palette
+ggplot(mpg, aes(drv, fill = drv)) +
+  geom_bar(show.legend = FALSE) +
+  labs(title = "Cars by drive type", subtitle = "No scale_fill_* call", x = NULL, y = "Count")
+```
+
+More than six levels stops with an error that says how to fix it.
+
+```{r}
+#| label: fig-default-palette-error
+#| error: true
+#| fig-show: hide
+ggplot(data.frame(g = LETTERS[1:7]), aes(g, fill = g)) + geom_bar()
+```
+
+## Long title and subtitle
+
+```{r}
+#| label: fig-long-title
+ggplot(d, aes(group, mean, fill = group)) +
+  geom_col(show.legend = FALSE) +
+  scale_fill_manual(values = beworks_map_levels(levels(d$group), control = "Control")) +
+  scale_y_continuous(expand = expansion(mult = c(0, .1))) +
+  labs(title = beworks_wrap("Treatment B raised mean ratings by about a point relative to control, and Treatment A by about half that"),
+       subtitle = "Mean rating, 1-5 scale, n = 1,200", x = NULL, y = "Mean rating", caption = signif_caption())
+```
+
+## Unmapped geoms
+
+Layers with no colour or fill mapping use dark-grey points and blue fills and lines.
+
+```{r}
+#| label: fig-unmapped
+ggplot(iris, aes(Sepal.Length)) + geom_histogram(bins = 15) +
+  labs(title = "Histogram", x = "Sepal length", y = "Count")
+ggplot(mtcars, aes(wt, mpg)) + geom_point() + geom_smooth(method = "lm", formula = y ~ x) +
+  labs(title = "Points with a linear fit", x = "Weight (1,000 lb)", y = "Miles per gallon")
+```
+
+## Filled boxplot
+
+On dark fills the median line is hard to see. Set `median.colour` in that plot.
+
+```{r}
+#| label: fig-boxplot
+ggplot(iris, aes(Species, Sepal.Length, fill = Species)) +
+  geom_boxplot(median.colour = "white", show.legend = FALSE) +
+  labs(title = "Sepal length by species", x = NULL, y = "Sepal length")
+```
+
+## Facets
+
+```{r}
+#| label: fig-facets
+cars <- subset(mpg, class %in% c("compact", "midsize", "suv", "pickup"))
+ggplot(cars, aes(displ, hwy)) +
+  geom_point(alpha = 0.7) +
+  facet_wrap(~class, axes = "all") +
+  labs(title = "Highway mileage by engine size", x = "Engine displacement (L)", y = "Highway mpg")
+```
+
+## Continuous, binned, and diverging scales
+
+```{r}
+#| label: fig-continuous
+g <- expand.grid(x = 1:12, y = 1:8)
+g$z <- g$x * g$y
+ggplot(g, aes(x, y, fill = z)) + geom_tile() + scale_fill_beworks_c() +
+  labs(title = "Sequential")
+ggplot(g, aes(x, y, fill = z)) + geom_tile() + scale_fill_beworks_b(n.breaks = 5) +
+  labs(title = "Binned")
+ggplot(g, aes(x, y, fill = (x - 6.5) * y)) + geom_tile() + scale_fill_beworks_div() +
+  labs(title = "Diverging fill", fill = "z")
+set.seed(1)
+pts <- data.frame(x = rnorm(300), y = rnorm(300))
+ggplot(pts, aes(x, y, colour = x)) + geom_point() + scale_colour_beworks_div() +
+  labs(title = "Diverging colour")
+```
+
+## Ordinal scales
+
+```{r}
+#| label: fig-ordinal
+likert <- c("Strongly disagree", "Disagree", "Neutral", "Agree", "Strongly agree")
+lik <- expand.grid(item = c("Item A", "Item B", "Item C"),
+                   resp = factor(likert, levels = likert, ordered = TRUE))
+lik$pct <- c(10, 5, 20, 15, 10, 25, 25, 20, 20, 30, 40, 20, 20, 25, 15)
+p <- ggplot(lik, aes(pct, item, fill = resp)) +
+  geom_col(position = position_fill(reverse = TRUE)) +
+  scale_x_continuous(labels = scales::percent) +
+  theme(legend.position = "bottom") +
+  labs(x = NULL, y = NULL, fill = NULL)
+p + scale_fill_beworks_o(type = "diverging") + labs(title = "Bipolar Likert: type = \"diverging\"")
+p + scale_fill_beworks_o() + labs(title = "Same data, default sequential")
+```
+
+## Table
+
+```{r}
+#| label: tbl-example
+mtcars[1:6, 1:5] |>
+  tibble::rownames_to_column("Model") |>
+  gt() |>
+  fmt_number(columns = -Model, decimals = 1) |>
+  gt_theme_beworks() |>
+  tab_header(title = "Example table", subtitle = "First six rows of mtcars") |>
+  tab_footnote("Footnote text in the table theme.")
+```
+
+## Overriding a default
+
+```{r}
+#| label: tbl-override
+head(iris, 4) |>
+  gt() |>
+  gt_theme_beworks(table.background.color = "#FFFFFF") |>
+  tab_header(title = "White background override")
+```

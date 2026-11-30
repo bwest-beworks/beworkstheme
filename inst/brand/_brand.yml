@@ -1,0 +1,74 @@
+meta:
+  name: BEworks
+  link: https://beworks.com
+
+color:
+  palette:
+    dark-green: "#375654" # background
+    soft-teal: "#86C4B5" # success color
+    white: "#FFFFFF" # text on dark-green
+    tan: "#F9F6ED" # standard background
+    off-white: "#E7E4E1"
+    orange: "#E67D3B" # accent color
+    yellow: "#F9CD41" # accent color, navbar highlight on dark green
+    blue: "#2D67D2" # accent color, navbar marker on tan
+    blue-grey: "#6A90B9" # accent color
+    dark-grey: "#3B3838" # secondary body text
+    light-grey: "#F2F2F2"
+    black: "#000000" # main body and header text
+    control-grey: "#B3B3B3" # control condition in plots
+  foreground: dark-grey
+  background: off-white
+  primary: blue
+  secondary: blue-grey
+  tertiary: yellow
+  success: soft-teal
+  info: light-grey
+  warning: yellow
+  danger: orange
+  light: off-white
+  dark: dark-green
+
+# Plot color order lives in plot-palette.yml (kept out of this file so it stays
+# valid brand.yml). Colors there refer to names in color.palette above.
+
+# Logo: not bundled yet. Download to brand/logo/ and point `path` at the local file.
+# Original source (remote, third-party repo):
+#   https://raw.githubusercontent.com/HSHDesigns/BEworksSignature/refs/heads/main/images/Logo.png
+# logo:
+#   images:
+#     beworks-logo:
+#       path: logo/Logo.png
+#       alt: "BEworks"
+#   small: beworks-logo
+
+typography:
+  fonts:
+    # Barlow: body, H2+, figures, tables. Resolved from locally installed fonts.
+    - family: Barlow
+      source: system
+    # Source Serif 4: H1 only (see quarto/beworks-theme.scss). Falls back to Freight.
+    - family: Source Serif 4
+      source: system
+  base:
+    family: Barlow
+    weight: 400
+    size: 16px
+  headings:
+    family: Barlow
+    weight: 700
+  monospace: Fira Code
+  monospace-inline:
+    color: dark-grey
+    background-color: off-white
+  monospace-block:
+    color: dark-grey
+    background-color: light-grey
+  link:
+    decoration: underline
+
+defaults:
+  bootstrap:
+    defaults:
+      link-decoration: underline
+      navbar-fg: "#FFFFFF"

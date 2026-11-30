@@ -1,0 +1,33 @@
+# Plot colors. Names refer to color.palette in _brand.yml.
+
+# Reserved for a control condition. Never assigned by default scales.
+# Assign it with beworks_map_levels(levels, control = "<control level>").
+control: control-grey
+
+# Ordered qualitative sequence for non-control levels. Strongest contrast
+# against the off-white page first. Yellow and soft-teal are weak on off-white
+# (contrast 1.20 and 1.57), so treat slots 5-6 as fill colors and keep line
+# charts to 4 groups or fewer where possible.
+qualitative:
+  - blue
+  - orange
+  - dark-green
+  - blue-grey
+  - yellow
+  - soft-teal
+
+# Sequential ramp stops for continuous scales, low -> high. Light to dark
+# (L* 84 > 75 > 34). Every stop is visible on off-white and white pages.
+# The yellow-to-teal section passes through a muted olive.
+sequential:
+  - yellow
+  - soft-teal
+  - dark-green
+
+# Diverging anchors (low, mid, high). White midpoint stays visible on the
+# off-white page (an off-white midpoint vanished into it). On a white page
+# near-zero values match the background, as is usual for diverging scales.
+diverging:
+  low: orange
+  mid: white
+  high: blue

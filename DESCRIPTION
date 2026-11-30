@@ -1,0 +1,25 @@
+Package: beworkstheme
+Title: BEworks Theme for 'ggplot2' Figures, 'gt' Tables, and 'Quarto'
+Version: 0.1.0
+Authors@R:
+    person("Bryan", "West", email = "bwest@beworks.com", role = c("aut", "cre"))
+Description: Brand colours, a 'ggplot2' theme with default palettes and
+    geom colours, qualitative, sequential, diverging, binned, and ordinal
+    scales, a 'gt' table theme, and 'Quarto' styling files for BEworks
+    reports. Colours are read from a bundled '_brand.yml' file.
+License: file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Depends:
+    R (>= 4.1)
+Imports:
+    farver,
+    ggplot2 (>= 4.0.0),
+    scales,
+    stats,
+    systemfonts,
+    yaml
+Suggests:
+    gt,
+    ragg
+Config/roxygen2/version: 8.1.1
