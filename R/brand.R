@@ -44,8 +44,8 @@ beworks_colors <- function(...) {
 
 #' Qualitative plot palette
 #'
-#' Colors for unordered groups, in plot order: blue, orange, dark-green,
-#' blue-grey, yellow, soft-teal. The control grey is not included. See
+#' Colors for unordered groups, in plot order: blue, orange, soft-teal,
+#' blue-grey, yellow, dark-green. The control grey is not included. See
 #' [beworks_control_color()].
 #'
 #' @param n Number of colors. Leave `NULL` for all six. More than six is an

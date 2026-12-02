@@ -4,17 +4,16 @@
 # Assign it with beworks_map_levels(levels, control = "<control level>").
 control: control-grey
 
-# Ordered qualitative sequence for non-control levels. Strongest contrast
-# against the off-white page first. Yellow and soft-teal are weak on off-white
-# (contrast 1.20 and 1.57), so treat slots 5-6 as fill colors and keep line
-# charts to 4 groups or fewer where possible.
+# Ordered qualitative sequence for non-control levels. Soft-teal (slot 3)
+# and yellow (slot 5) are weak as thin lines on off-white (contrast 1.57 and
+# 1.20), so they work best as fills.
 qualitative:
   - blue
   - orange
-  - dark-green
+  - soft-teal
   - blue-grey
   - yellow
-  - soft-teal
+  - dark-green
 
 # Sequential ramp stops for continuous scales, low -> high. Light to dark
 # (L* 84 > 75 > 34). Every stop is visible on off-white and white pages.

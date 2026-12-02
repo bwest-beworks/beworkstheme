@@ -14,8 +14,8 @@ error.}
 An unnamed character vector of hex values.
 }
 \description{
-Colors for unordered groups, in plot order: blue, orange, dark-green,
-blue-grey, yellow, soft-teal. The control grey is not included. See
+Colors for unordered groups, in plot order: blue, orange, soft-teal,
+blue-grey, yellow, dark-green. The control grey is not included. See
 \code{\link[=beworks_control_color]{beworks_control_color()}}.
 }
 \examples{

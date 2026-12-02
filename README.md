@@ -55,7 +55,7 @@ Every scale has `fill` and `colour` versions, for example `scale_colour_beworks_
 ## Limits
 
 - Six group colours. A seventh group stops with an error that lists the fixes.
-- Yellow and soft teal are faint as thin lines. Keep line charts to four groups.
+- Soft teal (third group) and yellow (fifth group) are faint as thin lines on off-white. Use thicker lines, or fills, when a plot has three or more groups.
 - On dark boxplot fills, the median line is hard to see. Use `geom_boxplot(median.colour = "white")`.
 - The grey control colour is never assigned automatically. Use `beworks_map_levels()`.
 
