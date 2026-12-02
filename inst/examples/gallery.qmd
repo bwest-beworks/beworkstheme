@@ -55,6 +55,8 @@ ggplot(sw, aes(1, name, fill = hex)) +
 
 ## Grouped bars with a control
 
+`scale_y_beworks_bar()` removes the gap between the bars and the axis line. Use `scale_x_beworks_bar()` for horizontal bars.
+
 ```{r}
 #| label: fig-bars
 d <- data.frame(
@@ -64,7 +66,7 @@ d <- data.frame(
 ggplot(d, aes(group, mean, fill = group)) +
   geom_col() +
   scale_fill_manual(values = beworks_map_levels(levels(d$group), control = "Control"), guide = "none") +
-  scale_y_continuous(expand = expansion(mult = c(0, .1))) +
+  scale_y_beworks_bar() +
   labs(title = "Mean rating by condition", x = NULL, y = "Mean rating",
        caption = signif_caption())
 ```
@@ -77,6 +79,7 @@ With `theme_beworks()` active, mapped colours use the brand palette without a `s
 #| label: fig-default-palette
 ggplot(mpg, aes(drv, fill = drv)) +
   geom_bar(show.legend = FALSE) +
+  scale_y_beworks_bar() +
   labs(title = "Cars by drive type", subtitle = "No scale_fill_* call", x = NULL, y = "Count")
 ```
 
@@ -96,7 +99,7 @@ ggplot(data.frame(g = LETTERS[1:7]), aes(g, fill = g)) + geom_bar()
 ggplot(d, aes(group, mean, fill = group)) +
   geom_col(show.legend = FALSE) +
   scale_fill_manual(values = beworks_map_levels(levels(d$group), control = "Control")) +
-  scale_y_continuous(expand = expansion(mult = c(0, .1))) +
+  scale_y_beworks_bar() +
   labs(title = beworks_wrap("Treatment B raised mean ratings by about a point relative to control, and Treatment A by about half that"),
        subtitle = "Mean rating, 1-5 scale, n = 1,200", x = NULL, y = "Mean rating", caption = signif_caption())
 ```
@@ -107,7 +110,7 @@ Layers with no colour or fill mapping use dark-grey points and blue fills and li
 
 ```{r}
 #| label: fig-unmapped
-ggplot(iris, aes(Sepal.Length)) + geom_histogram(bins = 15) +
+ggplot(iris, aes(Sepal.Length)) + geom_histogram(bins = 15) + scale_y_beworks_bar() +
   labs(title = "Histogram", x = "Sepal length", y = "Count")
 ggplot(mtcars, aes(wt, mpg)) + geom_point() + geom_smooth(method = "lm", formula = y ~ x) +
   labs(title = "Points with a linear fit", x = "Weight (1,000 lb)", y = "Miles per gallon")
@@ -163,7 +166,7 @@ lik <- expand.grid(item = c("Item A", "Item B", "Item C"),
 lik$pct <- c(10, 5, 20, 15, 10, 25, 25, 20, 20, 30, 40, 20, 20, 25, 15)
 p <- ggplot(lik, aes(pct, item, fill = resp)) +
   geom_col(position = position_fill(reverse = TRUE)) +
-  scale_x_continuous(labels = scales::percent) +
+  scale_x_beworks_bar(labels = scales::percent) +
   theme(legend.position = "bottom") +
   labs(x = NULL, y = NULL, fill = NULL)
 p + scale_fill_beworks_o(type = "diverging") + labs(title = "Bipolar Likert: type = \"diverging\"")

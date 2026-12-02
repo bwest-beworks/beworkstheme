@@ -260,6 +260,40 @@ scale_color_beworks_o <- function(type = c("sequential", "diverging"), ...) {
 #' @export
 scale_colour_beworks_o <- scale_color_beworks_o
 
+#' Bar chart axis with no gap at zero
+#'
+#' ggplot2 pads both ends of a continuous axis by 5%, which leaves a gap
+#' between the base of the bars and the axis line. These scales remove the
+#' padding at the low end and keep 5% at the high end. Use
+#' `scale_y_beworks_bar()` for vertical bars and `scale_x_beworks_bar()` for
+#' horizontal bars, including stacked and filled bars.
+#'
+#' The theme cannot set this, because axis padding belongs to the scale and
+#' ggplot2 has no theme element for it. Add the scale to each bar chart.
+#' Bars with negative values end at the axis line too.
+#'
+#' @param ... Arguments passed to [ggplot2::scale_y_continuous()] or
+#'   [ggplot2::scale_x_continuous()], such as `labels` or `breaks`.
+#' @param expand Axis padding. The default is no padding at the low end and
+#'   5% at the high end.
+#' @return A ggplot2 position scale.
+#' @export
+#' @examples
+#' library(ggplot2)
+#' d <- data.frame(group = c("A", "B", "C"), mean = c(3.1, 3.8, 4.2))
+#' p <- ggplot(d, aes(group, mean)) +
+#'   geom_col() +
+#'   scale_y_beworks_bar()
+scale_y_beworks_bar <- function(..., expand = ggplot2::expansion(mult = c(0, 0.05))) {
+  ggplot2::scale_y_continuous(..., expand = expand)
+}
+
+#' @rdname scale_y_beworks_bar
+#' @export
+scale_x_beworks_bar <- function(..., expand = ggplot2::expansion(mult = c(0, 0.05))) {
+  ggplot2::scale_x_continuous(..., expand = expand)
+}
+
 # n evenly spaced colors along a ramp, ends included. One level gets the middle.
 .beworks_ramp_n <- function(kind, n) {
   .beworks_ramp_oklab(kind, at = if (n == 1) 0.5 else seq(0, 1, length.out = n))

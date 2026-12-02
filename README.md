@@ -46,6 +46,7 @@ Loading the package does not change your session theme. Call `beworks_set_theme(
 | Binned values | `scale_fill_beworks_b()` |
 | Ordered levels | `scale_fill_beworks_o()` |
 | Disagree-to-agree Likert | `scale_fill_beworks_o(type = "diverging")` |
+| Bars that sit on the axis line | `scale_y_beworks_bar()`, or `scale_x_beworks_bar()` for horizontal bars |
 | Long title | `labs(title = beworks_wrap("..."))` |
 | Facets with axis lines on every panel | `facet_wrap(~x, axes = "all")` |
 | gt table | `gt_theme_beworks(gt::gt(df))` |
